@@ -11,7 +11,7 @@ A collection of BadUSB (HID Injection) payloads written in **C** for the **Waves
 ## 📂 Included Payloads
 Currently, this repository includes **2 working payloads** (more coming soon):
 
-1. **Quick Calculator (`badusb_test.c`):**
+1. **Quick Calculator (`bad_calc.c`):**
    * Automatically opens the system Calculator upon plugging in the device.
 2. **Video & Notepad Launcher (`bad_notepad.c`):**
    * Launches a specific video (via browser/media player) and opens Notepad simultaneously.
