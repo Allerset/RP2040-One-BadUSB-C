@@ -20,39 +20,40 @@ if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
 # ====================================================================================
-set(PICO_BOARD pico CACHE STRING "Board type")
+set(PICO_BOARD waveshare_rp2040_one CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
 
-project(badusb_test C CXX ASM)
+project(rp2040_badusb C CXX ASM)
 
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-# Add executable
-add_executable(badusb_test 
-        bad_notepad.c 
+# Add executable (Uncomment ONLY the payload you want to compile)
+add_executable(rp2040_badusb 
+        bad_notepad.c
+        # bad_calc.c
         usb_descriptors.c
 )
 
-pico_set_program_name(badusb_test "badusb_test")
-pico_set_program_version(badusb_test "0.1")
+pico_set_program_name(rp2040_badusb "rp2040_badusb")
+pico_set_program_version(rp2040_badusb "0.1")
 
-# USB klavye ile cakismamasi icin stdio_usb kapatildi
-pico_enable_stdio_uart(badusb_test 0)
-pico_enable_stdio_usb(badusb_test 0)
+# Disabled stdio_usb to prevent conflicts with USB HID keyboard
+pico_enable_stdio_uart(rp2040_badusb 0)
+pico_enable_stdio_usb(rp2040_badusb 0)
 
-# Gerekli kutuphaneler eklendi
-target_link_libraries(badusb_test
+# Link required libraries
+target_link_libraries(rp2040_badusb
         pico_stdlib
         tinyusb_device
         tinyusb_board
 )
 
-# Header dosyalarinin bulunmasi icin proje klasoru eklendi
-target_include_directories(badusb_test PRIVATE
+# Include current directory for header files (tusb_config.h, usb_descriptors.h)
+target_include_directories(rp2040_badusb PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
 )
 
-pico_add_extra_outputs(badusb_test)
+pico_add_extra_outputs(rp2040_badusb)
